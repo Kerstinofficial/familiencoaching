@@ -1,0 +1,53 @@
+name: Veröffentlichen
+
+# Jede Änderung auf main geht über GitHub Pages online.
+# Einmalig nötig: Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Website-Dateien zusammenstellen
+        # Alles außer Technik und Hinweisen wird veröffentlicht.
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude '_site' --exclude '.git' --exclude '.github' \
+            --exclude '.gitignore' --exclude 'AGENTS.md' --exclude 'CLAUDE.md' \
+            --exclude 'README.md' --exclude 'quelle-fotos' --exclude '.gitkeep'
+          test -f _site/index.html || { echo "::error::index.html fehlt"; exit 1; }
+          find _site -type f | sort
+
+      - name: Hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  veroeffentlichen:
+    # Eigener Job: Direkt nach dem Hochladen findet GitHub die Datei im
+    # selben Job oft noch nicht.
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Veröffentlichen
+        id: pages
+        uses: actions/deploy-pages@v4

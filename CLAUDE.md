@@ -1,0 +1,3 @@
+# Familiencoaching Kerstin
+
+@AGENTS.md

@@ -1,0 +1,30 @@
+/* Familiencoaching Kerstin. Farben und Schriften nur hier ändern. */
+:root{
+  --grund:#FAFAF6; --flaeche:#FFFFFF; --text:#24302C; --leise:#5E6B66;
+  --linie:#E1E5DF; --akzent:#2F6B5E; --akzent-hell:#E4EFEB; --warm:#F3D3B8;
+  --schrift:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:17px/1.6 var(--schrift)}
+a{color:var(--akzent)}
+.kopf{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding:18px 20px;max-width:1040px;margin:0 auto}
+.marke{font-weight:700;text-decoration:none;color:var(--text)}
+nav{display:flex;gap:18px}
+nav a{text-decoration:none;color:var(--leise)}
+main{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--linie)}
+.hero{border-top:0;padding:64px 0 72px}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--akzent);margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:0 0 18px;max-width:16ch;text-wrap:balance}
+h2{font-size:28px;margin:0 0 20px}
+h3{font-size:19px;margin:0 0 8px}
+.einleitung{font-size:19px;color:var(--leise);max-width:56ch;margin:0 0 28px}
+.knopf{display:inline-block;background:var(--akzent);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600}
+.knopf:hover{filter:brightness(1.1)}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.karten article{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;padding:20px}
+.karten p{margin:0;color:var(--leise)}
+.ablauf{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;max-width:62ch}
+#ueber-mich p,#kontakt p{max-width:62ch}
+footer{max-width:1040px;margin:0 auto;padding:28px 20px 48px;color:var(--leise);font-size:15px}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
