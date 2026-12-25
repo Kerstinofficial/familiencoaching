@@ -1,0 +1,197 @@
+/* Beyond Family – Designvorschlag V2 „Magazin“. Farben und Schriften nur hier ändern. */
+@font-face{font-family:"Young Serif";src:url(../assets/schriften/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../assets/schriften/nunito-sans.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  color-scheme:light;
+  --papier:#F7F1E8;--papier-2:#EFE6D8;--pfirsich:#F2D4C2;
+  --aubergine:#2E1F2B;--leise:#6A5A63;--terra:#B8572F;--terra-dunkel:#93421F;
+  --oliv:#7A7F4E;--linie:#D9CBB8;--nacht:#2A1C27;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--papier);color:var(--aubergine);font:18px/1.7 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,blockquote,ol,figure{margin:0}
+h1,h2,blockquote,.marke{font-family:"Young Serif",Georgia,serif;font-weight:400;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--terra)}a:hover{color:var(--terra-dunkel)}
+:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:12px;z-index:30}
+.breit{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.abschnitt{padding-block:clamp(72px,11vw,150px);border-top:1px solid var(--linie)}
+.papier{background:var(--papier-2)}
+.fein{font-size:15px;color:var(--leise)}
+
+/* Knopf */
+.knopf{display:inline-flex;align-items:center;gap:14px;background:var(--aubergine);color:var(--papier);font:800 15px/1 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;border-radius:0;padding:20px 28px;cursor:pointer;transition:background .25s,gap .25s}
+.knopf:hover{background:var(--terra);color:#fff;gap:22px}
+.knopf.hell{background:var(--papier);color:var(--aubergine)}
+.knopf.hell:hover{background:var(--pfirsich);color:var(--aubergine)}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.kopf-innen{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
+.marke{font-size:22px;color:var(--aubergine);text-decoration:none;letter-spacing:-.01em}
+.marke span{font-style:italic;color:var(--terra);margin-left:.25em}
+.menue{display:flex;gap:4px 36px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.menue a{color:var(--aubergine);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.menue a:hover{border-color:var(--terra)}
+.menue .pfeil{color:var(--terra)}
+.menue .pfeil::after{content:" →"}
+.burger{display:none}
+
+/* Einstieg */
+.einstieg{padding-block:clamp(32px,5vw,64px) clamp(64px,9vw,120px)}
+.zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--leise);padding-bottom:18px;border-bottom:1px solid var(--aubergine);margin-bottom:clamp(28px,4vw,48px)}
+h1{font-size:clamp(46px,9.6vw,148px);line-height:.98;letter-spacing:-.025em}
+h1 em{display:block;font-style:italic;color:var(--terra)}
+.einstieg-unten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,8vw,120px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.einstieg-text{display:grid;gap:28px;justify-items:start;align-self:start}
+.lead{font-size:clamp(20px,1.8vw,24px);line-height:1.55;max-width:28em}
+.einstieg-bild{position:relative;justify-self:end;width:min(100%,480px)}
+.kreis{aspect-ratio:1;border-radius:50%;background:var(--pfirsich);overflow:hidden;display:grid;place-items:end center;padding:12% 8% 0}
+.kreis svg{width:100%;height:auto;display:block}
+.stempel{position:absolute;left:-36px;bottom:24px;width:140px;height:140px;border-radius:50%;background:var(--aubergine);color:var(--papier);display:grid;place-items:center;text-decoration:none;box-shadow:0 18px 40px -18px rgba(46,31,43,.7);transition:background .25s}
+.stempel:hover{background:var(--terra);color:#fff}
+.stempel svg{position:absolute;inset:0;width:100%;height:100%;animation:drehen 22s linear infinite}
+.stempel text{font:800 12.5px "Nunito Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;fill:currentColor}
+.stempel span{font-size:28px}
+@keyframes drehen{to{transform:rotate(360deg)}}
+
+/* Laufband */
+.band{background:var(--aubergine);color:var(--papier);overflow:hidden;padding-block:26px}
+.band-lauf{display:flex;width:max-content;animation:laufen 60s linear infinite}
+.band:hover .band-lauf{animation-play-state:paused}
+.band p{font:italic 400 clamp(22px,2.4vw,30px)/1.2 "Young Serif",Georgia,serif;white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
+.band p::after{content:"✿";font-style:normal;font-size:.7em;color:var(--terra)}
+@keyframes laufen{to{transform:translateX(-50%)}}
+
+/* Raster mit Kapitelnummer */
+.raster{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px clamp(32px,5vw,72px)}
+.nummer{font:400 clamp(56px,6vw,88px)/.9 "Young Serif",Georgia,serif;color:var(--terra);display:grid;gap:14px;align-content:start}
+.nummer span{font:800 13px/1.2 "Nunito Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--leise)}
+.inhalt{display:grid;gap:28px;justify-items:start}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.05;letter-spacing:-.015em;max-width:15em}
+.unter{font-size:20px;color:var(--leise);margin-top:-12px}
+
+/* 01 */
+.spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,72px);margin-top:12px;align-items:start}
+.initial{font-size:20px}
+.initial::first-letter{float:left;font:400 82px/.8 "Young Serif",Georgia,serif;color:var(--terra);margin:8px 12px 0 0}
+.gross-satz{font:400 clamp(26px,2.6vw,34px)/1.25 "Young Serif",Georgia,serif;color:var(--terra);border-top:2px solid var(--terra);padding-top:20px}
+
+/* 02 */
+blockquote{font-size:clamp(32px,4.6vw,62px);line-height:1.1;font-style:italic;color:var(--terra);max-width:16em}
+.ich{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);align-items:start;margin-top:24px;width:100%}
+.foto-rahmen{position:relative;max-width:380px}
+.foto-rahmen::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--terra)}
+.foto{position:relative;aspect-ratio:4/5;background:var(--pfirsich);display:grid;place-items:center;text-align:center;font-weight:800;padding:24px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+figcaption{margin-top:30px;font-size:14px;font-style:italic;color:var(--leise)}
+.ich-text{display:grid;gap:20px}
+.ich-text h2{font-size:clamp(30px,3.2vw,42px)}
+
+/* 03 */
+.dunkel{background:var(--nacht);color:#F1E7DC;border:0}
+.dunkel .nummer span,.dunkel .unter{color:#BFAEB6}
+.regal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,400px);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px)) 24px;scrollbar-width:thin;scrollbar-color:var(--terra) transparent}
+.regal article{scroll-snap-align:start;display:grid;gap:12px;align-content:start}
+.medien{background:#3B2A36;overflow:hidden}
+.medien svg,.medien video{display:block;width:100%;height:auto;transition:transform .6s}
+.regal article:hover .medien svg{transform:scale(1.04)}
+.klein-nr{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-top:8px}
+.regal h3{font:400 24px/1.25 "Young Serif",Georgia,serif}
+.regal article>p:last-child{color:#CDBFC6;font-size:17px}
+
+/* 04 */
+.zeitleiste{list-style:none;padding:0;counter-reset:s;width:100%;max-width:760px;margin-top:12px}
+.zeitleiste li{counter-increment:s;display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:24px;padding:26px 0;border-top:1px solid var(--linie);position:relative}
+.zeitleiste li::before{content:"0" counter(s);grid-row:1/3;font:400 44px/1 "Young Serif",Georgia,serif;color:var(--terra)}
+.zeitleiste h3{font-size:21px}
+.zeitleiste p{color:var(--leise)}
+.karte-preise{width:100%;max-width:860px;margin-top:40px;border:1px solid var(--aubergine);padding:clamp(20px,4vw,48px);background:#FBF7F1;position:relative}
+.karte-preise::before{content:"Angebot & Preise";position:absolute;top:-12px;left:clamp(20px,4vw,48px);background:var(--papier);padding:0 12px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.posten{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:baseline;column-gap:12px;padding:20px 0;border-bottom:1px solid var(--linie)}
+.posten:last-child{border-bottom:0}
+.posten h3{font:400 clamp(22px,2.2vw,28px)/1.2 "Young Serif",Georgia,serif;hyphens:manual;overflow-wrap:break-word}
+.punkte{border-bottom:2px dotted var(--linie);transform:translateY(-6px)}
+.posten b{font:400 clamp(22px,2.2vw,28px)/1.2 "Young Serif",Georgia,serif;color:var(--terra)}
+.posten p{grid-column:1/-1;color:var(--leise);font-size:17px;margin-top:6px;max-width:36em}
+.posten.plus{background:var(--pfirsich);margin-inline:calc(-1 * clamp(12px,2vw,24px));padding-inline:clamp(12px,2vw,24px)}
+.posten.plus .punkte{border-color:#D9A98E}
+
+/* 05 */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,64px);width:100%;align-items:start;margin-top:8px}
+.faq details{border-top:1px solid var(--aubergine)}
+summary{cursor:pointer;list-style:none;position:relative;font:400 21px/1.3 "Young Serif",Georgia,serif;padding:22px 44px 22px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:30px;width:12px;height:12px;border-right:2px solid var(--terra);border-bottom:2px solid var(--terra);transform:rotate(45deg);transition:transform .3s}
+details[open] summary::after{transform:rotate(-135deg);top:36px}
+details p{padding:0 0 24px;color:var(--leise)}
+
+/* 06 */
+.kontakt{background:var(--aubergine);color:var(--papier);border:0}
+.kontakt .nummer{color:var(--pfirsich)}.kontakt .nummer span{color:#BFAEB6}
+.kontakt a{color:var(--pfirsich)}
+.kontakt-innen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);width:100%}
+.kontakt-innen>div{display:grid;gap:20px;align-content:start}
+.kontakt-innen>div p{font-size:20px;color:#E4D6DD}
+.kontakt-innen>.notiz{grid-column:1/-1}
+form{display:grid;gap:28px}
+label{display:grid;gap:4px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#BFAEB6}
+input,textarea{font:400 20px/1.5 "Nunito Sans",sans-serif;color:var(--papier);background:transparent;border:0;border-bottom:1px solid #6E5A66;border-radius:0;padding:10px 0;width:100%;transition:border-color .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--pfirsich)}
+textarea{resize:vertical}.falle{position:absolute;left:-9999px}
+form .fein{color:#BFAEB6}
+form .knopf{justify-self:start}
+#meldung{border-left:3px solid var(--terra);padding:6px 0 6px 16px;color:#E4D6DD}#meldung:empty{display:none}
+
+/* Fuß */
+.fuss{background:var(--nacht);color:#BFAEB6;padding-block:40px 110px;font-size:15px;border-top:1px solid #45333F}
+.fuss .breit{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px}
+.fuss .marke{color:var(--papier)}
+.fuss nav{margin-left:auto;display:flex;gap:24px}
+.fuss nav a{color:#E4D6DD}
+
+/* Erklärungen zum Entwurf */
+.notiz{display:block;font:italic 600 14px/1.5 "Nunito Sans",sans-serif;color:#7A5A1E;background:#FFF4D6;border:1px dashed #D9B45A;border-radius:12px;padding:10px 14px;max-width:46em;letter-spacing:0;text-transform:none;text-align:left}
+.notiz.breit{width:calc(100% - 32px);max-width:1160px;margin:14px auto}
+.ohne-notizen .notiz{display:none!important}
+
+/* Einblenden */
+.js .auftauchen{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s ease}
+.js .auftauchen.da{opacity:1;translate:none}
+
+@media(max-width:900px){
+  .raster{grid-template-columns:minmax(0,1fr)}
+  .nummer{grid-template-columns:auto 1fr;align-items:end;gap:16px;font-size:56px}
+  .nummer span{padding-bottom:8px}
+  .einstieg-unten,.spalten,.ich,.kontakt-innen{grid-template-columns:minmax(0,1fr)}
+  .einstieg-bild{justify-self:center}
+  .stempel{left:-8px;width:120px;height:120px}
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .faq details:last-child{border-bottom:1px solid var(--aubergine)}
+  .js .burger{display:block;background:none;border:1px solid var(--aubergine);padding:10px 16px;font:800 13px/1 "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--aubergine);cursor:pointer}
+  .offen .burger{background:var(--aubergine);color:var(--papier)}
+  .js .menue{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papier);flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 28px;border-bottom:1px solid var(--aubergine)}
+  .js .offen .menue{display:flex}
+  .js .menue a{font:400 30px/1.2 "Young Serif",Georgia,serif;letter-spacing:0;text-transform:none;padding:14px 0;border-bottom:1px solid var(--linie)}
+}
+@media(max-width:560px){
+  body{font-size:17px}
+  .zeile span:first-child{display:none}
+  .zeitleiste li{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
+  .zeitleiste li::before{font-size:32px}
+  .posten{grid-template-columns:minmax(0,1fr) auto}
+  .punkte{display:none}
+  .regal{grid-auto-columns:82%}
+  .knopf{width:100%;justify-content:space-between}
+  form .knopf{justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .band-lauf{width:auto;flex-direction:column;align-items:center}
+  .band p[aria-hidden]{display:none}
+  .band p{white-space:normal;text-align:center}
+  .js .auftauchen{opacity:1;translate:none}
+}
